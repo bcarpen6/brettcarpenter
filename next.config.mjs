@@ -1,19 +1,19 @@
 /**
- * GitHub Pages project site served at https://bcarpen6.github.io/brettcarpenter/
+ * GitHub Pages site served at the custom domain https://brettcarpenter.info/
  * - `output: 'export'` produces a fully static site in ./out
- * - `basePath` / `assetPrefix` scope all routes and assets under the repo name
+ * - Served at the domain root, so NO basePath/assetPrefix is needed.
  * - `images.unoptimized` is required because the default Image Optimization
  *   needs a server, which Pages does not provide.
  *
- * If you rename the repo, update REPO below (or set a custom domain and drop basePath).
+ * The custom domain is pinned by ./public/CNAME (copied into ./out on build).
+ * If you ever drop the custom domain and serve from bcarpen6.github.io/brettcarpenter
+ * instead, re-add `basePath: '/brettcarpenter'` and `assetPrefix: '/brettcarpenter/'`,
+ * and delete public/CNAME.
  */
-const REPO = 'brettcarpenter';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  basePath: `/${REPO}`,
-  assetPrefix: `/${REPO}/`,
   images: { unoptimized: true },
   trailingSlash: true,
 };
